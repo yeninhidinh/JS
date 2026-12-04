@@ -80,7 +80,7 @@ JavaScript-Labs/
 
 ## 🚀 5. Hướng dẫn truy cập các bài thực hành
 
-### Cách 1: Truy cập trực tuyến qua GitHub Pages (Khuyên dùng)
+### Cách 1: Truy cập trực tuyến qua GitHub Pages 
 1. Mở trình duyệt và truy cập đường dẫn: **[https://yeninhidinh.github.io/JS/Existing-Repository/JavaScript-Labs/](https://yeninhidinh.github.io/JS/Existing-Repository/JavaScript-Labs/)**
 2. Tại thanh điều hướng trên cùng hoặc mục **Danh sách và liên kết đầy đủ các bài Lab**, nhấp chọn trực tiếp vào từng bài con của **Lab 08**, **Lab 09** hoặc **Lab 10** để xem kết quả chạy thực tế.
 3. Kéo xuống mục **Sản phẩm thực tế** để trải nghiệm trực tiếp ứng dụng mini Thương mại điện tử (phóng to ảnh sản phẩm, lọc danh mục, giỏ hàng động và kiểm lỗi biểu mẫu đặt hàng).
