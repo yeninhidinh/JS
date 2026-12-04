@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đinh Thị Yến Nhi · Portfolio &amp; JavaScript Labs (Lab 08 – 10) · Sản phẩm TMĐT</title>
+  <meta name="description" content="Portfolio cá nhân của Đinh Thị Yến Nhi, sinh viên Thương mại điện tử UEH, tổng hợp chuỗi bài thực hành JavaScript Labs (Lab 08, Lab 09, Lab 10).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap&subset=vietnamese" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Giao diện thẻ các bài Lab  */
+    .labs-showcase {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .lab-panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      box-shadow: 0 6px 20px rgba(15, 76, 92, .05);
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .lab-panel:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+      border-color: var(--primary);
+    }
+    .lab-panel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .lab-panel .range {
+      display: inline-block;
+      font-size: .78rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .lab-panel .count-pill {
+      font-size: .76rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: #e3f0f2;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .lab-panel h3 {
+      font-family: var(--font-head);
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+    }
+    .exercise-sublist li a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 4px;
+      border-top: 1px dashed var(--line);
+      font-size: .88rem;
+      color: var(--ink-soft);
+      transition: color .2s, padding-left .2s, background .2s;
+      border-radius: 6px;
+    }
+    .exercise-sublist li a span.code-tag {
+      font-family: Consolas, monospace;
+      font-size: .76rem;
+      color: var(--primary);
+      background: #f2f7f8;
+      padding: 1px 7px;
+      border-radius: 5px;
+    }
+    .exercise-sublist li a:hover {
+      color: var(--primary-dark);
+      padding-left: 10px;
+      background: #faf7f2;
+    }
+
+    /* Phần Kiến thức & Kỹ năng 3 nhóm rõ nét */
+    .skills-pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .pillar-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      box-shadow: 0 6px 20px rgba(15, 76, 92, .05);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .pillar-card:nth-child(2) { border-top-color: var(--accent); }
+    .pillar-card:nth-child(3) { border-top-color: #1f7a8c; }
+    .pillar-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+    .pillar-card h3 {
+      font-family: var(--font-head);
+      font-size: 1.18rem;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+    }
+    .pillar-list {
+      display: grid;
+      gap: 11px;
+    }
+    .pillar-list li {
+      font-size: .92rem;
+      color: var(--ink-soft);
+      padding-left: 14px;
+      border-left: 2px solid var(--line);
+    }
+    .pillar-list li strong {
+      color: var(--ink);
+    }
+
+    /* Phần Sản phẩm thực tế Thương mại điện tử ngay dưới Kiến thức đã học */
+    .ecom-product-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+    .ecom-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 26px;
+    }
+    .ecom-brand-badge {
+      display: inline-block;
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      background: #e3f0f2;
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .ecom-header-bar h3 {
+      font-family: var(--font-head);
+      font-size: 1.45rem;
+      color: var(--primary-dark);
+    }
+    .ecom-header-bar p {
+      font-size: .92rem;
+      color: var(--ink-soft);
+    }
+    .ecom-toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .ecom-select {
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: .88rem;
+      cursor: pointer;
+    }
+    .ecom-cart-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: .88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+    .ecom-cart-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+    .ecom-loading {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent-soft);
+      color: #b24b2c;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: .88rem;
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+    .ecom-spinner {
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid rgba(227, 111, 76, .25);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: ecomSpin .7s linear infinite;
+    }
+    @keyframes ecomSpin { to { transform: rotate(360deg); } }
+
+    .ecom-main-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .ecom-products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      position: relative;
+    }
+    .ecom-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform .2s, border-color .2s, box-shadow .2s;
+    }
+    .ecom-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 20px rgba(15, 76, 92, .08);
+    }
+    .ecom-thumb {
+      position: relative;
+      height: 132px;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      cursor: zoom-in;
+      user-select: none;
+      border: 1px solid var(--line);
+    }
+    .ecom-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .25s ease;
+    }
+    .ecom-card:hover .ecom-thumb img {
+      transform: scale(1.05);
+    }
+    .ecom-thumb span.thumb-hint {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      background: rgba(15, 76, 92, .78);
+      color: #fff;
+      font-size: .72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .ecom-cat {
+      font-size: .74rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .ecom-card h4 {
+      font-size: 1rem;
+      color: var(--ink);
+      margin: 4px 0 6px;
+    }
+    .ecom-price {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: .98rem;
+      margin-bottom: 12px;
+    }
+    .ecom-add-btn {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--primary);
+      background: #fff;
+      color: var(--primary);
+      font-family: var(--font-body);
+      font-size: .86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .ecom-add-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Khung phóng to xem trước ảnh khi di chuột */
+    .ecom-zoom-preview {
+      display: none;
+      position: fixed;
+      z-index: 120;
+      width: 240px;
+      background: #fff;
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 18px 40px rgba(15, 76, 92, .22);
+      pointer-events: none;
+    }
+    .ecom-zoom-box {
+      height: 155px;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 8px;
+      border: 1px solid var(--line);
+    }
+    .ecom-zoom-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .ecom-zoom-preview b { display: block; font-size: .92rem; color: var(--primary-dark); }
+    .ecom-zoom-preview small { display: block; font-size: .8rem; color: var(--accent); font-weight: 600; }
+
+    /* Cột phải: Giỏ hàng động & Biểu mẫu thanh toán */
+    .ecom-sidebar-stack {
+      display: grid;
+      gap: 20px;
+    }
+    .ecom-panel {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .ecom-panel h4 {
+      font-family: var(--font-head);
+      font-size: 1.12rem;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ecom-cart-items {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 14px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .ecom-cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: .86rem;
+    }
+    .ecom-qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ecom-qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ecom-rm-btn {
+      border: none;
+      background: transparent;
+      color: #b24b2c;
+      font-size: .8rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+    .ecom-summary {
+      border-top: 1px dashed var(--line);
+      padding-top: 12px;
+      font-size: .88rem;
+      display: grid;
+      gap: 6px;
+    }
+    .ecom-summary div { display: flex; justify-content: space-between; }
+    .ecom-summary .ecom-total {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--primary-dark);
+      padding-top: 6px;
+      border-top: 1px solid var(--line);
+    }
+
+    .ecom-form .ecom-field { margin-bottom: 12px; }
+    .ecom-form label {
+      display: block;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .ecom-form input, .ecom-form select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      font-family: var(--font-body);
+      font-size: .88rem;
+      color: var(--ink);
+      transition: border-color .2s, box-shadow .2s, background .2s;
+    }
+    .ecom-form input.is-focused, .ecom-form select.is-focused {
+      border-color: var(--primary);
+      background: #f4fafb;
+      box-shadow: 0 0 0 3px rgba(15, 76, 92, .12);
+      outline: none;
+    }
+    .ecom-form input.is-invalid, .ecom-form select.is-invalid {
+      border-color: #c93b2b;
+      background: #fff6f5;
+    }
+    .ecom-err {
+      color: #c93b2b;
+      font-size: .78rem;
+      margin-top: 3px;
+      min-height: 16px;
+    }
+    .ecom-submit-btn {
+      width: 100%;
+      padding: 11px 16px;
+      border: none;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: .92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+    .ecom-submit-btn:hover { background: #c95b3a; transform: translateY(-2px); }
+    .ecom-order-msg {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #e6f4ea;
+      color: #1e6032;
+      font-size: .86rem;
+      font-weight: 500;
+    }
+
+    @media (max-width: 860px) {
+      .ecom-main-grid { grid-template-columns: 1fr; }
+      .ecom-product-box { padding: 22px 18px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== Thanh điều hướng ===== -->
+  <header class="nav">
+    <div class="container">
+      <a href="#top" class="logo">
+        <img class="logo-avatar" src="images/avatar.jpg" alt="Ảnh đại diện Đinh Thị Yến Nhi">
+        Đinh Thị Yến Nhi
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#top">Hồ sơ</a></li>
+          <li><a href="#lab">Bài Lab</a></li>
+          <li><a href="#exercise">Danh sách Lab</a></li>
+          <li><a href="#knowledge">Kiến thức &amp; Kỹ năng</a></li>
+          <li><a href="#showcase">Sản phẩm thực tế</a></li>
+          <li><a href="#contact">Liên hệ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== 1. THÔNG TIN CÁ NHÂN ===== -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="avatar">
+          <span>YN</span>
+          <!-- Thêm ảnh của bạn vào cùng thư mục, đặt tên avatar.jpg. Chưa có ảnh thì sẽ hiện chữ YN -->
+          <img src="images/avatar.jpg" alt="Ảnh đại diện Đinh Thị Yến Nhi" onerror="this.remove()">
+        </div>
+        <div>
+          <h1>Đinh Thị Yến Nhi</h1>
+          <p class="role">Chuyên viên Kinh doanh &amp; Chăm sóc Khách hàng · Sinh viên Thương mại Điện tử (UEH)</p>
+          <p class="lead">Đồng hành cùng con người trong nhiều lĩnh vực, từ tư vấn bán hàng, vận hành theo chuẩn quốc tế đến đào tạo và truyền đạt. Nay mình bước vào thế giới thương mại điện tử với một niềm tin: trải nghiệm tốt luôn bắt đầu từ việc thấu hiểu người dùng.</p>
+
+          <ul class="info-list">
+            <li><span>Họ và tên</span>Đinh Thị Yến Nhi</li>
+            <li><span>MSSV</span>88242020348</li>
+            <li><span>Lớp</span>V124TP2EE1</li>
+            <li><span>GitHub</span><a href="https://github.com/yeninhdinh" target="_blank" rel="noopener">github.com/yeninhdinh</a></li>
+          </ul>
+
+          <div class="btn-row">
+            <a href="#exercise" class="btn primary">Xem các bài Lab</a>
+            <a href="#contact" class="btn ghost">Liên hệ với mình</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2. GIỚI THIỆU BÀI THỰC HÀNH ===== -->
+    <section id="lab">
+      <div class="container">
+        <div class="sec-head">
+          <small>Giới thiệu bài thực hành</small>
+          <h2>JavaScript Labs </h2>
+        </div>
+        <div class="lab-box">
+          <div>
+            <h3>JavaScript thổi hồn tương tác vào từng trang web tĩnh</h3>
+            <p>Mục tiêu của chuỗi 03 bài thực hành Lab 08, Lab 09 và Lab 10 là giúp mình từng bước làm chủ lập trình phía trình duyệt: từ nắm vững cú pháp ngôn ngữ JavaScript, điều khiển cây cấu trúc DOM và phản hồi sự kiện người dùng, đến việc ứng dụng thư viện jQuery để tạo hiệu ứng mượt mà và tải dữ liệu bất đồng bộ từ máy chủ.</p>
+            <p>Nếu HTML dựng nên bộ khung nội dung và CSS khoác lên diện mạo thẩm mỹ thì JavaScript chính là “bộ não” giúp trang web phản hồi tức thì. Trong thương mại điện tử, JavaScript quyết định sự mượt mà khi khách hàng kiểm tra biểu mẫu đặt hàng, cập nhật giỏ hàng hay xem chi tiết sản phẩm mà không phải chờ tải lại trang.</p>
+          </div>
+          <div class="code-chip" aria-hidden="true">
+            <em>$.get</em>(<i>"api/products.json"</i>)<br>
+            &nbsp;&nbsp;.<em>done</em>(function(items) {<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<i>renderCart</i>(items);<br>
+            &nbsp;&nbsp;})<br>
+            &nbsp;&nbsp;.<em>fail</em>(function() {<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<i>alert</i>(<i>"Lỗi tải dữ liệu"</i>);<br>
+            &nbsp;&nbsp;});
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 3. DANH SÁCH LINK CÁC BÀI LAB ===== -->
+    <section id="exercise">
+      <div class="container">
+        <div class="sec-head">
+          <small>Sản phẩm của JavaScript Labs</small>
+          <h2>Danh sách và liên kết các bài Lab</h2>
+        </div>
+
+        <div class="labs-showcase">
+          <!-- Lab 08 -->
+          <article class="lab-panel">
+            <div>
+              <div class="lab-panel-top">
+                <span class="range">Lab 08</span>
+                <span class="count-pill">8 bài con</span>
+              </div>
+              <h3>JavaScript 1: Language Foundations</h3>
+              <ul class="exercise-sublist">
+                <li><a href="Lab08/exercise.html">Bài tập tổng hợp Lab 08 <span class="code-tag">EX</span></a></li>
+                <li><a href="Lab08/lab08-walkthrough02.html">Ex 8.2 - Lab 08 Walkthrough 02 <span class="code-tag">02</span></a></li>
+                <li><a href="Lab08/lab08-walkthrough06.html">Ex 8.6 - Làm việc với Date &amp; thời gian <span class="code-tag">06</span></a></li>
+                <li><a href="Lab08/lab08-walkthrough07.html">Ex 8.7 - Mảng (Array) &amp; duyệt phần tử <span class="code-tag">07</span></a></li>
+                <li><a href="Lab08/lab08-walkthrough08.html">Ex 8.8 - Đối tượng (Object) &amp; thuộc tính <span class="code-tag">08</span></a></li>
+                <li><a href="Lab08/lab08-walkthrough09.html">Ex 8.9 - Xây dựng &amp; gọi hàm (Function) <span class="code-tag">09</span></a></li>
+                <li><a href="Lab08/lab08-walkthrough10.html">Ex 8.10 - Tổng hợp &amp; xuất nội dung động <span class="code-tag">10</span></a></li>
+                <li><a href="Lab08/lab08-walkthrough11.html">Ex 8.11 - Lab 08 Walkthrough 11 <span class="code-tag">11</span></a></li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Lab 09 -->
+          <article class="lab-panel">
+            <div>
+              <div class="lab-panel-top">
+                <span class="range">Lab 09</span>
+                <span class="count-pill">7 bài con</span>
+              </div>
+              <h3>JavaScript 2: DOM and Events</h3>
+              <ul class="exercise-sublist">
+                <li><a href="Lab09/lab09-walkthrough01.html">Ex 9.1 - Basic DOM Selection <span class="code-tag">9.1</span></a></li>
+                <li><a href="Lab09/lab09-walkthrough02.html">Ex 9.2 - DOM Family Relations <span class="code-tag">9.2</span></a></li>
+                <li><a href="Lab09/lab09-walkthrough03.html">Ex 9.3 - Modifying the DOM <span class="code-tag">9.3</span></a></li>
+                <li><a href="Lab09/lab09-walkthrough04.html">Ex 9.4 - Simple Event Handling <span class="code-tag">9.4</span></a></li>
+                <li><a href="Lab09/lab09-walkthrough05.html">Ex 9.5 - Responding to Load Events <span class="code-tag">9.5</span></a></li>
+                <li><a href="Lab09/lab09-walkthrough07.html">Ex 9.7 - Working with Forms <span class="code-tag">9.7</span></a></li>
+                <li><a href="Lab09/lab09-walkthrough08.html">Ex 9.8 - Form Validation <span class="code-tag">9.8</span></a></li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Lab 10 -->
+          <article class="lab-panel">
+            <div>
+              <div class="lab-panel-top">
+                <span class="range">Lab 10</span>
+                <span class="count-pill">9 bài con</span>
+              </div>
+              <h3>JavaScript 3: jQuery</h3>
+              <ul class="exercise-sublist">
+                <li><a href="Lab10/lab10-walkthrough01.html">Ex 10.1 - Set Up jQuery <span class="code-tag">10.1</span></a></li>
+                <li><a href="Lab10/lab10-walkthrough03.html">Ex 10.3 - Advanced Selectors <span class="code-tag">10.3</span></a></li>
+                <li><a href="Lab10/lab10-walkthrough04.html">Ex 10.4 - jQuery Listeners <span class="code-tag">10.4</span></a></li>
+                <li><a href="Lab10/lab10-walkthrough05.html">Ex 10.5 - Inserting DOM Elements <span class="code-tag">10.5</span></a></li>
+                <li><a href="Lab10/lab10-walkthrough06.html">Ex 10.6 - Simple jQuery Animation <span class="code-tag">10.6</span></a></li>
+                <li><a href="Lab10/lab10-walkthrough07.html">Ex 10.7 - More jQuery Animation <span class="code-tag">10.7</span></a></li>
+                <li><a href="Lab10/lab10-walkthrough08.html">Ex 10.8 - Complex Animations <span class="code-tag">10.8</span></a></li>
+                <li><a href="Lab10/lab10-walkthrough09.html">Ex 10.9 - GET Requests <span class="code-tag">10.9</span></a></li>
+                <li><a href="Lab10/lab10-walkthrough10.html">Ex 10.10 - jqXHR Handling <span class="code-tag">10.10</span></a></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 4. NHỮNG KIẾN THỨC VÀ KỸ NĂNG ĐÃ HỌC ĐƯỢC ===== -->
+    <section id="knowledge">
+      <div class="container">
+        <div class="sec-head">
+          <small>Điều mình mang về</small>
+          <h2>Những kiến thức và kỹ năng đã học được</h2>
+          <p>Tổng hợp kiến thức cốt lõi, kỹ thuật đã thực hành và khả năng vận dụng vào website Thương mại điện tử.</p>
+        </div>
+
+        <div class="skills-pillars">
+          <!-- 1. Kiến thức cốt lõi -->
+          <article class="pillar-card">
+            <h3>1. Kiến thức cốt lõi</h3>
+            <ul class="pillar-list">
+              <li><strong>Lab 08 (Nền tảng JavaScript):</strong> Hiểu cách nhúng mã JS, quản lý biến, hàm, mảng, đối tượng và sinh nội dung động kết hợp HTML/CSS.</li>
+              <li><strong>Lab 09 (DOM &amp; Events):</strong> Nắm vững cấu trúc cây DOM, vòng đời tải trang (load), cơ chế lắng nghe sự kiện và quy trình gỡ lỗi bằng Breakpoint trên DevTools.</li>
+              <li><strong>Lab 10 (Thư viện jQuery):</strong> Làm chủ bộ chọn CSS ngắn gọn, kỹ thuật xâu chuỗi phương thức, hiệu ứng chuyển động và giao tiếp bất đồng bộ qua $.get() cùng đối tượng jqXHR.</li>
+            </ul>
+          </article>
+
+          <!-- 2. Các kỹ thuật đã thực hành -->
+          <article class="pillar-card">
+            <h3>2. Các kỹ thuật đã thực hành</h3>
+            <ul class="pillar-list">
+              <li><strong>Xử lý dữ liệu &amp; DOM:</strong> Truy xuất phần tử (getElementById, querySelector, $()), tạo/xóa nút động (createElement, appendChild, removeChild, .after(), .append()), thao tác thuộc tính và kiểu dáng CSS.</li>
+              <li><strong>Tương tác &amp; Kiểm lỗi:</strong> Gắn/hủy sự kiện chuột và biểu mẫu (click, mouseover, focus, blur, submit, .on(), .off()), chặn gửi form lỗi bằng preventDefault() và kiểm soát biến cục bộ qua Debugger.</li>
+              <li><strong>Hiệu ứng &amp; Bất đồng bộ:</strong> Tạo hiệu ứng mờ/trượt (fadeToggle, slideToggle, .animate()), tải dữ liệu JSON từ API bằng $.get(), duyệt dữ liệu qua $.each() và bắt lỗi trạng thái qua .done(), .fail(), .always().</li>
+            </ul>
+          </article>
+
+          <!-- 3. Vận dụng vào phát triển website Thương mại điện tử -->
+          <article class="pillar-card">
+            <h3>3. Vận dụng vào phát triển website Thương mại điện tử</h3>
+            <ul class="pillar-list">
+              <li><strong>Giỏ hàng động:</strong> Cập nhật số lượng, thêm/xóa sản phẩm và tính tổng tiền, thuế theo thời gian thực mà không cần tải lại trang.</li>
+              <li><strong>Kiểm tra biểu mẫu thanh toán:</strong> Làm nổi bật ô nhập liệu (focus/blur), bắt buộc điền đủ thông tin giao hàng và cảnh báo sai định dạng email/số điện thoại trước khi gửi đơn.</li>
+              <li><strong>Trải nghiệm sản phẩm &amp; API:</strong> Tạo khung xem trước phóng to ảnh sản phẩm khi di chuột, hiệu ứng mở giỏ hàng trượt và tải danh sách tỉnh/thành phố hoặc lọc sản phẩm bất đồng bộ từ API kèm biểu tượng loading.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 4B. SẢN PHẨM THỰC TẾ SAU BÀI THỰC HÀNH (ỨNG DỤNG TMĐT) ===== -->
+    <section id="showcase">
+      <div class="container">
+        <div class="sec-head">
+          <small>Sản phẩm thực tế</small>
+        </div>
+
+        <div class="ecom-product-box">
+          <div class="ecom-header-bar">
+            <div>
+              <span class="ecom-brand-badge">YenNhi Shop · Demo Thực Hành JS &amp; jQuery</span>
+              <h3>Cửa hàng trực tuyến mini</h3>
+            </div>
+            <div class="ecom-toolbar-right">
+              <select id="ecomCategoryFilter" class="ecom-select" aria-label="Lọc danh mục sản phẩm">
+                <option value="all">Tất cả danh mục</option>
+                <option value="tech">Phụ kiện &amp; Công nghệ</option>
+                <option value="home">Đời sống &amp; Không gian</option>
+              </select>
+              <button type="button" id="ecomToggleCartBtn" class="ecom-cart-btn">
+                Giỏ hàng (<span id="ecomCartBadge">2</span>)
+              </button>
+            </div>
+          </div>
+
+          <div id="ecomLoadingBar" class="ecom-loading">
+            <span class="ecom-spinner" aria-hidden="true"></span>
+            <span id="ecomLoadingText">Đang tải dữ liệu sản phẩm và tỉnh/thành phố bất đồng bộ...</span>
+          </div>
+
+          <div class="ecom-main-grid">
+            <!-- Danh sách sản phẩm bên trái -->
+            <div id="ecomProductsGrid" class="ecom-products-grid"></div>
+
+            <!-- Giỏ hàng động & Biểu mẫu thanh toán bên phải -->
+            <div class="ecom-sidebar-stack">
+              <div id="ecomCartPanel" class="ecom-panel">
+                <h4>
+                  <span>Giỏ hàng động</span>
+                  <small style="font-family:var(--font-body);font-size:.78rem;color:var(--ink-soft);font-weight:500;">VAT 8%</small>
+                </h4>
+                <div id="ecomCartItems" class="ecom-cart-items"></div>
+                <div class="ecom-summary">
+                  <div><span>Tạm tính:</span><strong id="ecomSubtotal">0 đ</strong></div>
+                  <div><span>Thuế VAT (8%):</span><strong id="ecomTax">0 đ</strong></div>
+                  <div class="ecom-total"><span>Tổng thanh toán:</span><span id="ecomTotal">0 đ</span></div>
+                </div>
+              </div>
+
+              <form id="ecomCheckoutForm" class="ecom-panel ecom-form" novalidate>
+                <h4>Biểu mẫu thanh toán</h4>
+                <div class="ecom-field">
+                  <label for="ecomFullName">Họ và tên người nhận *</label>
+                  <input type="text" id="ecomFullName" name="fullName" placeholder="Ví dụ: Đinh Nhi">
+                  <div class="ecom-err" data-err-for="ecomFullName"></div>
+                </div>
+                <div class="ecom-field">
+                  <label for="ecomEmail">Email xác nhận đơn hàng *</label>
+                  <input type="email" id="ecomEmail" name="email" placeholder="ten@domain.com">
+                  <div class="ecom-err" data-err-for="ecomEmail"></div>
+                </div>
+                <div class="ecom-field">
+                  <label for="ecomPhone">Số điện thoại *</label>
+                  <input type="tel" id="ecomPhone" name="phone" placeholder="09xxxxxxxx ">
+                  <div class="ecom-err" data-err-for="ecomPhone"></div>
+                </div>
+                <div class="ecom-field">
+                  <label for="ecomCity">Tỉnh / Thành phố giao hàng *</label>
+                  <select id="ecomCity" name="city">
+                    <option value="">-- Đang tải danh sách --</option>
+                  </select>
+                  <div class="ecom-err" data-err-for="ecomCity"></div>
+                </div>
+                <div class="ecom-field">
+                  <label for="ecomAddress">Địa chỉ chi tiết *</label>
+                  <input type="text" id="ecomAddress" name="address" placeholder="Số nhà, đường, phường/xã">
+                  <div class="ecom-err" data-err-for="ecomAddress"></div>
+                </div>
+                <button type="submit" class="ecom-submit-btn">Xác nhận đặt hàng</button>
+                <div id="ecomOrderSuccess" class="ecom-order-msg"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Khung phóng to xem trước ảnh khi di chuột -->
+    <div id="ecomZoomPreview" class="ecom-zoom-preview" aria-hidden="true">
+      <div id="ecomZoomBox" class="ecom-zoom-box">
+        <img id="ecomZoomImg" src="" alt="">
+      </div>
+      <b id="ecomZoomTitle"></b>
+      <small id="ecomZoomPrice"></small>
+    </div>
+
+    <!-- ===== 5. TỰ ĐÁNH GIÁ  ===== -->
+    <section id="self">
+      <div class="container">
+        <div class="sec-head">
+          <small>Nhìn lại chặng đường</small>
+          <h2>Tự đánh giá sau khi hoàn thành</h2>
+        </div>
+        <div class="self-box">
+          <p id="selfeval">Qua chuỗi bài thực hành Lab 08 đến Lab 10, mình đã nắm vững cách lập trình JavaScript từ xử lý dữ liệu cơ bản, điều khiển cây DOM, bắt sự kiện đến dùng jQuery và gọi API bất đồng bộ. Trong đó, Lab 09 và Lab 10 hữu ích nhưng cũng thử thách nhất ở phần kiểm soát thời điểm tải DOM, gỡ lỗi sự kiện và xử lý dữ liệu JSON từ máy chủ. Những kỹ năng này có thể vận dụng ngay vào website thương mại điện tử để kiểm tra dữ liệu biểu mẫu đặt hàng, cập nhật giỏ hàng tức thì, làm khung phóng to ảnh sản phẩm khi di chuột và tải danh sách địa chỉ giao hàng mượt mà. Thời gian tới, mình sẽ rèn luyện thêm cách tổ chức mã nguồn gọn gàng và xử lý tốt các tình huống lỗi mạng thực tế.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== LIÊN HỆ ===== -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact">
+          <h2>Cùng tạo ra trải nghiệm khách hàng tốt hơn</h2>
+          <p>Mình luôn sẵn sàng kết nối cho các cơ hội về kinh doanh, chăm sóc khách hàng và thương mại điện tử.</p>
+          <ul>
+            <li><a href="https://linkedin.com/in/dinhthiyenni" target="_blank" rel="noopener">linkedin.com/in/dinhthiyenni</a></li>
+            <li><a href="mailto:your.email@example.com">your.email@example.com</a></li>
+            <li><a href="https://github.com/yeninhdinh" target="_blank" rel="noopener">github.com/yeninhdinh</a></li>
+            <li>Zalo: <a href="tel:0784267720">0784 267 720</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>© 2026 Đinh Thị Yến Nhi · JavaScript Labs (Lab 08 - 10) · Thương mại Điện tử, UEH</footer>
+
+  <script>
+    (function () {
+      const PRODUCTS = [
+        { id: 1, name: "Bàn phím cơ không dây", category: "tech", price: 890000, image: "images/ban-phim-co.jpg" },
+        { id: 2, name: "Chuột công thái học Silent", category: "tech", price: 450000, image: "images/chuot-cong-thai-hoc.jpg" },
+        { id: 3, name: "Đèn bàn đọc sách chống cận", category: "home", price: 360000, image: "images/den-ban-chong-can.jpg" },
+        { id: 4, name: "Giá đỡ laptop nhôm gấp gọn", category: "home", price: 290000, image: "images/gia-do-laptop.jpg" }
+      ];
+
+      const FALLBACK_CITIES = [
+        "Thành phố Hà Nội",
+        "Thành phố Hồ Chí Minh",
+        "Đà Nẵng",
+        "Lâm Đồng",
+        "Cần Thơ"
+      ];
+
+      let cart = [
+        { id: 1, name: "Bàn phím cơ không dây", price: 890000, qty: 1 },
+        { id: 3, name: "Đèn bàn đọc sách chống cận", price: 360000, qty: 1 }
+      ];
+
+      const formatVND = (num) => num.toLocaleString("vi-VN") + " đ";
+
+      function showLoading(message) {
+        const bar = document.getElementById("ecomLoadingBar");
+        const txt = document.getElementById("ecomLoadingText");
+        if (txt && message) txt.textContent = message;
+        if (bar) bar.style.display = "flex";
+      }
+
+      function hideLoading() {
+        const bar = document.getElementById("ecomLoadingBar");
+        if (bar) bar.style.display = "none";
+      }
+
+      function renderProducts(filterCat) {
+        const grid = document.getElementById("ecomProductsGrid");
+        if (!grid) return;
+        const filtered = filterCat && filterCat !== "all"
+          ? PRODUCTS.filter((p) => p.category === filterCat)
+          : PRODUCTS;
+
+        grid.innerHTML = "";
+        filtered.forEach((item) => {
+          const card = document.createElement("article");
+          card.className = "ecom-card";
+
+          const thumb = document.createElement("div");
+          thumb.className = "ecom-thumb";
+          thumb.innerHTML = '<img src="' + item.image + '" alt="' + item.name + '" onerror="this.style.display=\'none\'; this.parentElement.style.background=\'linear-gradient(135deg, #0f4c5c, #1f7a8c)\';"><span class="thumb-hint">Di chuột để phóng to</span>';
+
+          const zoomPreview = document.getElementById("ecomZoomPreview");
+          const zoomImg = document.getElementById("ecomZoomImg");
+          const zoomTitle = document.getElementById("ecomZoomTitle");
+          const zoomPrice = document.getElementById("ecomZoomPrice");
+
+          thumb.addEventListener("mouseover", function () {
+            if (!zoomPreview) return;
+            if (zoomImg) {
+              zoomImg.src = item.image;
+              zoomImg.alt = item.name;
+            }
+            zoomTitle.textContent = item.name;
+            zoomPrice.textContent = formatVND(item.price);
+            zoomPreview.style.display = "block";
+          });
+
+          thumb.addEventListener("mousemove", function (e) {
+            if (!zoomPreview || zoomPreview.style.display !== "block") return;
+            const offsetX = 18;
+            const offsetY = 18;
+            const maxX = window.innerWidth - 260;
+            const maxY = window.innerHeight - 230;
+            const left = Math.min(e.clientX + offsetX, Math.max(12, maxX));
+            const top = Math.min(e.clientY + offsetY, Math.max(12, maxY));
+            zoomPreview.style.left = left + "px";
+            zoomPreview.style.top = top + "px";
+          });
+
+          thumb.addEventListener("mouseout", function () {
+            if (zoomPreview) zoomPreview.style.display = "none";
+          });
+
+          const catSpan = document.createElement("span");
+          catSpan.className = "ecom-cat";
+          catSpan.textContent = item.category === "tech" ? "Công nghệ" : "Đời sống";
+
+          const titleEl = document.createElement("h4");
+          titleEl.textContent = item.name;
+
+          const priceEl = document.createElement("div");
+          priceEl.className = "ecom-price";
+          priceEl.textContent = formatVND(item.price);
+
+          const addBtn = document.createElement("button");
+          addBtn.type = "button";
+          addBtn.className = "ecom-add-btn";
+          addBtn.textContent = "+ Thêm vào giỏ hàng";
+          addBtn.addEventListener("click", function () {
+            addToCart(item.id);
+          });
+
+          card.appendChild(thumb);
+          card.appendChild(catSpan);
+          card.appendChild(titleEl);
+          card.appendChild(priceEl);
+          card.appendChild(addBtn);
+          grid.appendChild(card);
+        });
+      }
+
+      function addToCart(productId) {
+        const prod = PRODUCTS.find((p) => p.id === productId);
+        if (!prod) return;
+        const existing = cart.find((c) => c.id === productId);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({ id: prod.id, name: prod.name, price: prod.price, qty: 1 });
+        }
+        renderCart();
+      }
+
+      function changeQty(productId, delta) {
+        const item = cart.find((c) => c.id === productId);
+        if (!item) return;
+        item.qty += delta;
+        if (item.qty <= 0) {
+          cart = cart.filter((c) => c.id !== productId);
+        }
+        renderCart();
+      }
+
+      function removeItem(productId) {
+        cart = cart.filter((c) => c.id !== productId);
+        renderCart();
+      }
+
+      function renderCart() {
+        const listEl = document.getElementById("ecomCartItems");
+        const badgeEl = document.getElementById("ecomCartBadge");
+        const subEl = document.getElementById("ecomSubtotal");
+        const taxEl = document.getElementById("ecomTax");
+        const totEl = document.getElementById("ecomTotal");
+        if (!listEl) return;
+
+        listEl.innerHTML = "";
+        let subtotal = 0;
+        let totalQty = 0;
+
+        if (cart.length === 0) {
+          listEl.innerHTML = '<div style="font-size:.86rem;color:var(--ink-soft);padding:8px 0;">Giỏ hàng đang trống. Hãy thêm sản phẩm để tính tiền.</div>';
+        } else {
+          cart.forEach((item) => {
+            subtotal += item.price * item.qty;
+            totalQty += item.qty;
+
+            const row = document.createElement("div");
+            row.className = "ecom-cart-row";
+
+            const info = document.createElement("div");
+            info.innerHTML = '<strong>' + item.name + '</strong><br><span style="color:var(--ink-soft);font-size:.8rem;">' + formatVND(item.price) + '</span>';
+
+            const controls = document.createElement("div");
+            controls.className = "ecom-qty-controls";
+
+            const minusBtn = document.createElement("button");
+            minusBtn.type = "button";
+            minusBtn.className = "ecom-qty-btn";
+            minusBtn.textContent = "−";
+            minusBtn.addEventListener("click", function () { changeQty(item.id, -1); });
+
+            const qtySpan = document.createElement("span");
+            qtySpan.textContent = String(item.qty);
+            qtySpan.style.minWidth = "18px";
+            qtySpan.style.textAlign = "center";
+
+            const plusBtn = document.createElement("button");
+            plusBtn.type = "button";
+            plusBtn.className = "ecom-qty-btn";
+            plusBtn.textContent = "+";
+            plusBtn.addEventListener("click", function () { changeQty(item.id, 1); });
+
+            const rmBtn = document.createElement("button");
+            rmBtn.type = "button";
+            rmBtn.className = "ecom-rm-btn";
+            rmBtn.textContent = "Xóa";
+            rmBtn.addEventListener("click", function () { removeItem(item.id); });
+
+            controls.appendChild(minusBtn);
+            controls.appendChild(qtySpan);
+            controls.appendChild(plusBtn);
+            controls.appendChild(rmBtn);
+
+            row.appendChild(info);
+            row.appendChild(controls);
+            listEl.appendChild(row);
+          });
+        }
+
+        const tax = Math.round(subtotal * 0.08);
+        const total = subtotal + tax;
+
+        if (badgeEl) badgeEl.textContent = String(totalQty);
+        if (subEl) subEl.textContent = formatVND(subtotal);
+        if (taxEl) taxEl.textContent = formatVND(tax);
+        if (totEl) totEl.textContent = formatVND(total);
+      }
+
+      function populateCities(cities) {
+        const selectEl = document.getElementById("ecomCity");
+        if (!selectEl) return;
+        selectEl.innerHTML = '<option value="">-- Chọn tỉnh / thành phố --</option>';
+        const normalized = cities.map((city) => {
+          if (city === "Thành phố Hà Nội" || city === "Hà Nội") return "Hà Nội";
+          if (city === "Thành phố Hồ Chí Minh" || city === "TP. Hồ Chí Minh" || city === "TP Hồ Chí Minh") {
+            return "Thành phố Hồ Chí Minh";
+          }
+          return city;
+        }).filter((city, index, list) => list.indexOf(city) === index);
+
+        const hcmIndex = normalized.indexOf("Thành phố Hồ Chí Minh");
+        if (hcmIndex !== -1) normalized.splice(hcmIndex, 1);
+
+        let hanoiIndex = normalized.indexOf("Hà Nội");
+        if (hanoiIndex === -1) {
+          normalized.unshift("Hà Nội");
+          hanoiIndex = 0;
+        }
+        normalized.splice(hanoiIndex + 1, 0, "Thành phố Hồ Chí Minh");
+
+        normalized.forEach((city) => {
+          const opt = document.createElement("option");
+          opt.value = city;
+          opt.textContent = city;
+          selectEl.appendChild(opt);
+        });
+      }
+
+      function loadAsyncStoreData(selectedCategory) {
+        showLoading("Đang tải dữ liệu sản phẩm và danh sách tỉnh/thành phố...");
+        fetch("https://provinces.open-api.vn/api/?depth=1")
+          .then(function (res) {
+            if (!res.ok) throw new Error("Network error");
+            return res.json();
+          })
+          .then(function (data) {
+            if (Array.isArray(data) && data.length > 0) {
+              const names = data.map(function (item) { return item.name; });
+              populateCities(names);
+            } else {
+              populateCities(FALLBACK_CITIES);
+            }
+          })
+          .catch(function () {
+            populateCities(FALLBACK_CITIES);
+          })
+          .finally(function () {
+            setTimeout(function () {
+              renderProducts(selectedCategory || "all");
+              hideLoading();
+            }, 250);
+          });
+      }
+
+      function setFieldError(inputId, msg) {
+        const input = document.getElementById(inputId);
+        const errBox = document.querySelector('[data-err-for="' + inputId + '"]');
+        if (errBox) errBox.textContent = msg || "";
+        if (input) {
+          if (msg) {
+            input.classList.add("is-invalid");
+          } else {
+            input.classList.remove("is-invalid");
+          }
+        }
+        return !msg;
+      }
+
+      function validateForm() {
+        const nameVal = document.getElementById("ecomFullName").value.trim();
+        const emailVal = document.getElementById("ecomEmail").value.trim();
+        const phoneVal = document.getElementById("ecomPhone").value.trim();
+        const cityVal = document.getElementById("ecomCity").value;
+        const addrVal = document.getElementById("ecomAddress").value.trim();
+
+        let ok = true;
+        if (!nameVal) {
+          ok = setFieldError("ecomFullName", "Vui lòng nhập họ và tên người nhận.") && ok;
+        } else {
+          setFieldError("ecomFullName", "");
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        if (!emailVal) {
+          ok = setFieldError("ecomEmail", "Vui lòng nhập địa chỉ email.") && ok;
+        } else if (!emailRegex.test(emailVal)) {
+          ok = setFieldError("ecomEmail", "Email chưa đúng định dạng (ví dụ: ten@domain.com).") && ok;
+        } else {
+          setFieldError("ecomEmail", "");
+        }
+
+        const phoneRegex = /^(0|\+84)[0-9]{9,10}$/;
+        if (!phoneVal) {
+          ok = setFieldError("ecomPhone", "Vui lòng nhập số điện thoại.") && ok;
+        } else if (!phoneRegex.test(phoneVal.replace(/\s+/g, ""))) {
+          ok = setFieldError("ecomPhone", "Số điện thoại chưa hợp lệ (cần 10–11 chữ số).") && ok;
+        } else {
+          setFieldError("ecomPhone", "");
+        }
+
+        if (!cityVal) {
+          ok = setFieldError("ecomCity", "Vui lòng chọn tỉnh/thành phố giao hàng.") && ok;
+        } else {
+          setFieldError("ecomCity", "");
+        }
+
+        if (!addrVal) {
+          ok = setFieldError("ecomAddress", "Vui lòng nhập địa chỉ chi tiết.") && ok;
+        } else {
+          setFieldError("ecomAddress", "");
+        }
+
+        if (cart.length === 0) {
+          ok = false;
+          const successBox = document.getElementById("ecomOrderSuccess");
+          if (successBox) {
+            successBox.style.display = "block";
+            successBox.style.background = "#fdecea";
+            successBox.style.color = "#a62619";
+            successBox.textContent = "Giỏ hàng đang trống. Vui lòng thêm ít nhất một sản phẩm trước khi đặt hàng.";
+          }
+        }
+
+        return ok;
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        renderCart();
+        loadAsyncStoreData("all");
+
+        const catFilter = document.getElementById("ecomCategoryFilter");
+        if (catFilter) {
+          catFilter.addEventListener("change", function () {
+            loadAsyncStoreData(this.value);
+          });
+        }
+
+        const toggleCartBtn = document.getElementById("ecomToggleCartBtn");
+        const cartPanel = document.getElementById("ecomCartPanel");
+        if (toggleCartBtn && cartPanel) {
+          toggleCartBtn.addEventListener("click", function () {
+            const isHidden = window.getComputedStyle(cartPanel).display === "none";
+            cartPanel.style.display = isHidden ? "block" : "none";
+          });
+        }
+
+        const form = document.getElementById("ecomCheckoutForm");
+        const inputs = form ? form.querySelectorAll("input, select") : [];
+        inputs.forEach(function (el) {
+          el.addEventListener("focus", function () {
+            el.classList.add("is-focused");
+          });
+          el.addEventListener("blur", function () {
+            el.classList.remove("is-focused");
+            validateForm();
+          });
+        });
+
+        if (form) {
+          form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const successBox = document.getElementById("ecomOrderSuccess");
+            if (!validateForm()) return;
+
+            const nameVal = document.getElementById("ecomFullName").value.trim();
+            const cityVal = document.getElementById("ecomCity").value;
+            const totalText = document.getElementById("ecomTotal").textContent;
+
+            if (successBox) {
+              successBox.style.display = "block";
+              successBox.style.background = "#e6f4ea";
+              successBox.style.color = "#1e6032";
+              successBox.textContent = "Đặt hàng thành công cho " + nameVal + " (" + cityVal + ") — Tổng thanh toán: " + totalText + ".";
+            }
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
