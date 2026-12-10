@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đinh Thị Yến Nhi · Portfolio & Lab 04 CSS</title>
+  <meta name="description" content="Portfolio cá nhân của Đinh Thị Yến Nhi, sinh viên Thương mại điện tử UEH, kết hợp giới thiệu bài thực hành Lab 04 – CSS.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap&subset=vietnamese" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ===== Thanh điều hướng ===== -->
+  <header class="nav">
+    <div class="container">
+      <a href="#top" class="logo"><b>YN</b> Đinh Thị Yến Nhi</a>
+      <nav>
+        <ul>
+          <li><a href="#lab">Bài Lab</a></li>
+          <li><a href="#exercise">Exercise</a></li>
+          <li><a href="#knowledge">Kiến thức</a></li>
+          <li><a href="#cv">Hồ sơ</a></li>
+          <li><a href="#experience">Kinh nghiệm</a></li>
+          <li><a href="#contact">Liên hệ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== 1. THÔNG TIN CÁ NHÂN ===== -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="avatar">
+          <span>YN</span>
+          <!-- Thêm ảnh của bạn vào cùng thư mục, đặt tên avatar.jpg. Chưa có ảnh thì sẽ hiện chữ YN -->
+          <img src="images/avatar.jpg" alt="Ảnh đại diện Đinh Thị Yến Nhi" onerror="this.remove()">
+        </div>
+        <div>
+          <span class="eyebrow">Portfolio cá nhân · Lab 04 – CSS</span>
+          <h1>Đinh Thị Yến Nhi</h1>
+          <p class="role">Chuyên viên Kinh doanh &amp; Chăm sóc Khách hàng · Sinh viên Thương mại Điện tử (UEH)</p>
+          <p class="lead">Đồng hành cùng con người trong nhiều lĩnh vực, từ tư vấn bán hàng, vận hành theo chuẩn quốc tế đến đào tạo và truyền đạt. Nay mình bước vào thế giới thương mại điện tử với một niềm tin: trải nghiệm tốt luôn bắt đầu từ việc thấu hiểu người dùng.</p>
+
+          <ul class="info-list">
+            <li><span>Họ và tên</span>Đinh Thị Yến Nhi</li>
+            <li><span>MSSV</span>88242020348</li>
+            <li><span>Lớp</span>V124TP2EE1</li>
+            <li><span>GitHub</span><a href="https://github.com/yeninhdinh" target="_blank" rel="noopener">github.com/yeninhdinh</a></li>
+          </ul>
+
+          <div class="btn-row">
+            <a href="#exercise" class="btn primary">Xem bài Exercise</a>
+            <a href="#contact" class="btn ghost">Liên hệ với mình</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2. GIỚI THIỆU BÀI THỰC HÀNH ===== -->
+    <section id="lab">
+      <div class="container">
+        <div class="sec-head">
+          <small>Giới thiệu bài thực hành</small>
+          <h2>Lab 04 · Tạo phong cách cho trang web với CSS</h2>
+        </div>
+        <div class="lab-box">
+          <div>
+            <h3>CSS biến một trang chữ khô khan thành trải nghiệm đáng nhớ</h3>
+            <p>Mục tiêu của Lab 04 là giúp mình biết cách điều khiển diện mạo của trang web: chọn đúng phần tử, canh khoảng cách, sắp xếp bố cục, phối màu, chọn phông chữ và làm cho giao diện thích ứng với nhiều kích thước màn hình.</p>
+            <p>Nếu HTML là bộ khung xương thì CSS chính là phần thiết kế nội thất. Vai trò của nó không dừng ở chuyện làm đẹp: CSS quyết định người xem đọc có dễ chịu không, nhìn vào đâu trước và có đủ tin tưởng để ở lại hay không, điều đặc biệt quan trọng với một trang bán hàng trực tuyến.</p>
+          </div>
+          <div class="code-chip" aria-hidden="true">
+            <em>.product-card</em> {<br>
+            &nbsp;&nbsp;<i>padding</i>: 20px;<br>
+            &nbsp;&nbsp;<i>border-radius</i>: 16px;<br>
+            &nbsp;&nbsp;<i>transition</i>: .25s;<br>
+            }<br>
+            <em>.product-card:hover</em> {<br>
+            &nbsp;&nbsp;<i>transform</i>: translateY(-6px);<br>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 3. DANH SÁCH LINK EXERCISE ===== -->
+    <section id="exercise">
+      <div class="container">
+        <div class="sec-head">
+          <small>Sản phẩm của Lab 04</small>
+          <h2>Danh sách Exercise</h2>
+          <p>Mỗi nhóm bài là một chặng trên hành trình làm chủ CSS. Chọn bài bạn muốn xem.</p>
+        </div>
+
+        <div class="ex-grid">
+          <article class="ex-card">
+            <span class="range">4.1 – 4.3</span>
+            <h3>Nền tảng CSS</h3>
+            <ul>
+              <li><a href="Lab04/Exercise01/lab04-exercise01.html">Exercise 4.1</a></li>
+              <li><a href="Lab04/Exercise02/lab04-exercise02.html">Exercise 4.2</a></li>
+              <li><a href="Lab04/Exercise03/lab04-exercise03.html">Exercise 4.3</a></li>
+            </ul>
+          </article>
+
+          <article class="ex-card">
+            <span class="range">4.4 – 4.7</span>
+            <h3>Định dạng &amp; Bố cục</h3>
+            <ul>
+              <li><a href="Lab04/Exercise04/lab04-exercise04.html">Exercise 4.4</a></li>
+              <li><a href="Lab04/Exercise05/lab04-exercise05.html">Exercise 4.5</a></li>
+              <li><a href="Lab04/Exercise06/lab04-exercise06.html">Exercise 4.6</a></li>
+              <li><a href="Lab04/Exercise07/lab04-exercise07.html">Exercise 4.7</a></li>
+            </ul>
+          </article>
+
+          <article class="ex-card">
+            <span class="range">4.8 – 4.10</span>
+            <h3>Hiệu ứng &amp; Tương tác</h3>
+            <ul>
+              <li><a href="Lab04/Exercise08/lab04-exercise08.html">Exercise 4.8</a></li>
+              <li><a href="Lab04/Exercise09/lab04-exercise09.html">Exercise 4.9</a></li>
+              <li><a href="Lab04/Exercise10/lab04-exercise10.html">Exercise 4.10</a></li>
+            </ul>
+          </article>
+
+          <article class="ex-card">
+            <span class="range">4.11 – 4.12</span>
+            <h3>Hoàn thiện giao diện</h3>
+            <ul>
+              <li><a href="Lab04/Exercise11/lab04-exercise11.html">Exercise 4.11</a></li>
+              <li><a href="Lab04/Exercise12/lab04-exercise12.html">Exercise 4.12</a></li>
+              <li><a href="Lab04/Exercise13/lab04-exercise13.html">Exercise 4.13</a></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 4. KIẾN THỨC ĐÃ HỌC (lời của mình) ===== -->
+    <section id="knowledge">
+      <div class="container">
+        <div class="sec-head">
+          <small>Điều mình mang về</small>
+          <h2>Kiến thức đã học</h2>
+          <p>Không phải một danh sách thuộc lòng, đây là cách mình hiểu và nhớ từng mảnh ghép.</p>
+        </div>
+        <div class="know-grid">
+          <div class="know-card">
+            <h3>Gọi đúng tên, trang trí đúng chỗ</h3>
+            <p>Selector giống như địa chỉ nhà: gọi đúng thì mới trang trí đúng phần tử. Mình cũng hiểu vì sao đôi khi một quy tắc bị quy tắc khác đè lên, đó là chuyện độ ưu tiên và thứ tự khai báo.</p>
+          </div>
+          <div class="know-card">
+            <h3>Mỗi phần tử là một chiếc hộp</h3>
+            <p>Nội dung, khoảng đệm, đường viền và khoảng cách ngoài tạo nên một chiếc hộp. Khi biết khoảng trống nằm ở lớp nào, mình căn lề có chủ đích thay vì chỉnh thử cho đến khi vừa mắt.</p>
+          </div>
+          <div class="know-card">
+            <h3>Màu sắc và chữ viết</h3>
+            <p>Một bảng màu nhất quán cùng cỡ chữ, giãn dòng hợp lý khiến trang web trông chỉn chu hẳn. Mình học cách chọn màu để dẫn mắt người đọc, không phải để cho vui.</p>
+          </div>
+          <div class="know-card">
+            <h3>Sắp xếp bố cục linh hoạt</h3>
+            <p>Flexbox giúp xếp các phần tử thành hàng, thành cột, canh giữa hay dàn đều chỉ với vài dòng. Đây là công cụ mình dùng nhiều nhất để dựng thanh menu và các thẻ thông tin.</p>
+          </div>
+          <div class="know-card">
+            <h3>Chuyển động nhẹ nhàng</h3>
+            <p>Hiệu ứng khi di chuột và chuyển cảnh mượt cho người dùng cảm giác trang web đang phản hồi mình. Quan trọng là dùng vừa đủ, tinh tế chứ không rối mắt.</p>
+          </div>
+          <div class="know-card">
+            <h3>Một trang cho mọi màn hình</h3>
+            <p>Đơn vị tương đối và media query giúp cùng một trang hiển thị tốt trên máy tính lẫn điện thoại. Mình rút ra: thiết kế cho màn hình nhỏ cũng là thiết kế cho phần lớn khách mua sắm.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 5. TỰ ĐÁNH GIÁ (100–150 từ) ===== -->
+    <section id="self">
+      <div class="container">
+        <div class="sec-head">
+          <small>Nhìn lại chặng đường</small>
+          <h2>Tự đánh giá</h2>
+        </div>
+        <div class="self-box">
+          <p id="selfeval">Qua Lab 04, mình nhận ra CSS không chỉ làm trang web đẹp mắt mà còn giúp người dùng thấy tin tưởng ngay từ giây đầu tiên. Mình đã nắm khá chắc box model, flexbox và cách chia bố cục; còn responsive và độ ưu tiên giữa các selector vẫn khiến mình phải thử đi thử lại nhiều lần. Trong thương mại điện tử, một trang sản phẩm có hình ảnh rõ ràng, nút “Mua ngay” nổi bật và hiển thị tốt trên điện thoại có thể quyết định khách chốt đơn hay rời đi, như các gian hàng Shopee hay TikTok Shop vẫn cạnh tranh bằng giao diện. Kinh nghiệm làm việc với khách hàng giúp mình luôn tự hỏi: người mua sẽ nhìn vào đâu trước? Mình sẽ tiếp tục luyện tập để dùng tốt CSS trong các dự án thương mại điện tử sau này.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 6. CV THU NHỎ ===== -->
+    <section id="cv">
+      <div class="container">
+        <div class="sec-head">
+          <small>Về mình</small>
+          <h2>Kinh nghiệm thực chiến, tư duy lấy khách hàng làm trung tâm</h2>
+        </div>
+
+        <div class="about-grid">
+          <div>
+            <p>Mình là sinh viên Thương mại điện tử tại UEH, mang theo kinh nghiệm làm việc đa lĩnh vực: bán hàng, vận hành theo quy trình, giao tiếp và đào tạo. Mỗi môi trường dạy mình một điều khác nhau, nhưng đều gặp nhau ở chỗ: lắng nghe con người, giữ vững kỷ luật và hoàn thành những gì đã cam kết.</p>
+            <p style="margin-top:14px">Thế mạnh của mình là tư vấn, chăm sóc khách hàng, làm việc theo chỉ tiêu (KPI) và thích nghi nhanh. Mình mong muốn kết hợp kinh nghiệm thực tế cùng kiến thức thương mại điện tử để góp phần tăng trưởng doanh số và nâng cao trải nghiệm khách hàng cho doanh nghiệp.</p>
+          </div>
+          <div class="stats">
+            <div class="stat"><b>3 lĩnh vực</b><span>Kinh doanh · Vận hành · Giáo dục</span></div>
+            <div class="stat"><b>UEH</b><span>Thương mại điện tử</span></div>
+            <div class="stat"><b>KPI</b><span>Tư duy hướng kết quả</span></div>
+            <div class="stat"><b>Customer-first</b><span>Luôn lắng nghe khách hàng</span></div>
+          </div>
+        </div>
+
+        <!-- Học vấn -->
+        <div class="edu-card" style="margin-top:36px">
+          <h3>Đại học Kinh tế TP.HCM (UEH)</h3>
+          <p class="meta">Ngành Thương mại điện tử · Hệ Đại học · Văn bằng 1 – Vừa làm vừa học</p>
+          <div class="tags">
+            <span class="tag">CRM</span>
+            <span class="tag">Chuỗi cung ứng</span>
+            <span class="tag">Thanh toán điện tử</span>
+            <span class="tag">Blockchain trong TMĐT</span>
+          </div>
+          <ul class="projects">
+            <li><b>Nghiên cứu thị trường &amp; giải pháp CRM cho khách sạn</b><span>Phân tích nhu cầu và đề xuất hướng chăm sóc khách hàng phù hợp.</span></li>
+            <li><b>Chiến lược chuỗi cung ứng trên Shopee / TikTok Shop</b><span>Đánh giá quy trình sản phẩm thực tế từ nguồn cung đến tay người mua.</span></li>
+            <li><b>Đánh giá rủi ro trong thanh toán điện tử</b><span>Nhận diện rủi ro và đề xuất biện pháp giảm thiểu trong giao dịch.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 7. KINH NGHIỆM ===== -->
+    <section id="experience">
+      <div class="container">
+        <div class="sec-head">
+          <small>Experience</small>
+          <h2>Hành trình phát triển qua nhiều môi trường</h2>
+        </div>
+
+        <div class="timeline">
+          <article class="job">
+            <h3>Chuyên viên Kinh doanh</h3>
+            <p class="where"><em class="ph">[Tên công ty]</em></p>
+            <ul>
+              <li>Tư vấn sản phẩm, chăm sóc và duy trì mối quan hệ với <em class="ph">[X]</em> khách hàng thân thiết.</li>
+              <li>Chốt đơn đạt doanh số trung bình <em class="ph">[X triệu đồng/tháng]</em>, hoàn thành <em class="ph">[X]%</em> chỉ tiêu.</li>
+              <li>Xây dựng mạng lưới khách hàng; đào tạo và hỗ trợ <em class="ph">[X]</em> thành viên trong nhóm.</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <h3>Chuyên viên Vận hành &amp; Đảm bảo chất lượng</h3>
+            <p class="where">Tập đoàn công nghệ đa quốc gia</p>
+            <ul>
+              <li>Vận hành theo quy trình chuẩn quốc tế, đảm bảo chất lượng và tiến độ theo từng ca làm việc.</li>
+              <li>Hoàn thành chỉ tiêu sản lượng; duy trì kỷ luật và tiêu chuẩn an toàn trong môi trường quốc tế.</li>
+              <li>Phối hợp nhóm, cải tiến thao tác và góp phần giảm tỷ lệ lỗi.</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <h3>Chuyên viên Giáo dục &amp; Đồng hành phát triển</h3>
+            <p class="where">Cơ sở giáo dục</p>
+            <ul>
+              <li>Giao tiếp, thuyết phục và gìn giữ mối quan hệ bền vững với phụ huynh; xử lý tình huống linh hoạt.</li>
+              <li>Thiết kế nội dung và tổ chức sự kiện cho nhóm <em class="ph">[X]</em> học viên.</li>
+              <li>Rèn luyện sự kiên nhẫn, sáng tạo và khả năng truyền đạt dễ hiểu.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 8. KỸ NĂNG ===== -->
+    <section id="skills">
+      <div class="container">
+        <div class="sec-head">
+          <small>Skills</small>
+          <h2>Bộ kỹ năng cân bằng giữa chuyên môn và con người</h2>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-box">
+            <h3>Kỹ năng chuyên môn</h3>
+            <div class="tags">
+              <span class="tag">Tư vấn bán hàng</span>
+              <span class="tag">Chăm sóc khách hàng (CRM)</span>
+              <span class="tag">Phân tích TMĐT</span>
+              <span class="tag">Shopee / TikTok Shop</span>
+              <span class="tag">Vận hành quy trình</span>
+              <span class="tag">HTML &amp; CSS cơ bản</span>
+            </div>
+          </div>
+          <div class="skill-box soft">
+            <h3>Kỹ năng mềm</h3>
+            <div class="tags">
+              <span class="tag">Giao tiếp &amp; thuyết phục</span>
+              <span class="tag">Đào tạo &amp; hỗ trợ đội nhóm</span>
+              <span class="tag">Quản lý thời gian</span>
+              <span class="tag">Làm việc dưới áp lực KPI</span>
+              <span class="tag">Thích nghi nhanh</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 9. LIÊN HỆ ===== -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact">
+          <h2>Cùng tạo ra trải nghiệm khách hàng tốt hơn</h2>
+          <p>Mình luôn sẵn sàng kết nối cho các cơ hội về kinh doanh, chăm sóc khách hàng và thương mại điện tử.</p>
+          <ul>
+            <li><a href="https://linkedin.com/in/dinhthiyenni" target="_blank" rel="noopener">linkedin.com/in/dinhthiyenni</a></li>
+            <li><a href="mailto:your.email@example.com">your.email@example.com</a></li>
+            <li><a href="https://github.com/yeninhdinh" target="_blank" rel="noopener">github.com/yeninhdinh</a></li>
+            <li>Zalo: <a href="tel:0784267720">0784 267 720</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>© 2026 Đinh Thị Yến Nhi · Lab 04 – CSS · Thương mại Điện tử, UEH</footer>
+
+</body>
+</html>
