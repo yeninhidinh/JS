@@ -1,0 +1,132 @@
+body {
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #f0f0f0;
+    font-family: Arial, sans-serif;
+}
+
+#container {
+    position: relative;
+    height: 480px;
+    width: 350px;
+    border: 2px solid #333;
+    background: #70c5ce url('../sprites/ảnh nền.jpg') no-repeat center/cover;
+    overflow: hidden;
+}
+
+#bird {
+    position: absolute;
+    height: 44px;
+    width: 44px;
+    background: url('../sprites/bird.png') no-repeat center/contain;
+    top: 25%;
+    left: 15%;
+    z-index: 5;
+    transition: transform 0.12s ease-out;
+}
+
+.pole {
+    position: absolute;
+    height: 160px;
+    width: 55px;
+    background: #73bf2e url('../sprites/pipe.png') no-repeat center/100% 100%;
+    border: 2px solid #558c22;
+    right: -60px;
+}
+
+#pole_1 {
+    top: 0;
+    transform: scaleY(-1);
+}
+
+#pole_2 {
+    bottom: 0;
+}
+
+#level {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.45);
+    padding: 5px 10px;
+    border-radius: 8px;
+    z-index: 10;
+}
+
+#high_score {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #ffe600;
+    background: rgba(0, 0, 0, 0.45);
+    padding: 5px 10px;
+    border-radius: 8px;
+    z-index: 10;
+}
+
+#score {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 36px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 2px 2px 4px #000;
+    z-index: 10;
+}
+
+#win_msg, #pause_msg {
+    display: none;
+    position: absolute;
+    top: 42%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.8);
+    color: #ffd700;
+    font-size: 20px;
+    font-weight: bold;
+    padding: 18px 12px;
+    border-radius: 12px;
+    z-index: 25;
+}
+
+#play_btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 15px 22px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 20;
+    border-radius: 10px;
+    border: none;
+    background: #ffcc00;
+    box-shadow: 0 4px 0 #c99e00;
+}
+
+#restart_btn {
+    margin-top: 15px;
+    padding: 10px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    display: none;
+    border-radius: 8px;
+    border: none;
+    background: #28a745;
+    color: white;
+}
