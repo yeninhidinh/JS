@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chi tiết sản phẩm | Mẹ & Bé</title>
+
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap-theme.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-star-rating/4.1.2/css/star-rating.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-star-rating/4.1.2/themes/krajee-svg/theme.min.css">
+  <link rel="stylesheet" href="css/custom.css">
+
+  <style>
+   .center-zoom-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 9999;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .center-zoom-overlay.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    #centerZoomImg {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      margin: auto;
+      max-width: 88vw;
+      max-height: 75vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #fff;
+      padding: 10px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+      transform: scale(0.8);
+      transition: transform 0.3s ease;
+    }
+
+    .center-zoom-overlay.show #centerZoomImg {
+      transform: scale(1);
+    }
+
+    @media (min-width: 768px) {
+      #centerZoomImg {
+        max-width: 72vw;
+        max-height: 80vh;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      #centerZoomImg {
+        max-width: 55vw;
+        max-height: 82vh;
+      }
+    }
+
+    #main-product-img {
+      cursor: zoom-in;
+      width: 100%;
+      max-height: 330px;
+      object-fit: contain;
+      border: 1px solid #f5c6d8;
+      border-radius: 10px;
+      padding: 10px;
+      background: #fff;
+    }
+
+    .thumb-row-4 {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .thumb-item-4 {
+      flex: 1;
+      border: 1px solid #e2e2e2;
+      border-radius: 8px;
+      padding: 4px;
+      background: #fff;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .thumb-item-4.active-thumb {
+      border: 2px solid #ec2f7c;
+      transform: translateY(-2px);
+    }
+
+    .thumb-item-4 img {
+      width: 100%;
+      height: 66px;
+      object-fit: contain;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-default">
+    <div class="container-fluid">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse"
+                data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+          <span class="sr-only">Toggle navigation</span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand" href="ecommerce.html">
+          <img src="images/logo-concung.jpg" alt="CONCUNG.COM" height="30">
+        </a>
+
+        <form class="visible-xs-inline-block" style="margin-top: 8px; width: 58%;">
+          <div class="form-group" style="margin-bottom: 0;">
+            <input type="text" class="form-control input-sm" placeholder="Tìm sữa, tã, bình sữa...">
+          </div>
+        </form>
+      </div>
+
+      <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+        <ul class="nav navbar-nav">
+          <li><a href="ecommerce.html">Trang chủ</a></li>
+          <li class="active"><a href="ecommerce-detail.html">Chi tiết sản phẩm <span class="sr-only">(current)</span></a></li>
+          <li class="dropdown">
+            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button"
+               aria-haspopup="true" aria-expanded="false">Ngành hàng Mẹ & Bé <span class="caret"></span></a>
+            <ul class="dropdown-menu">
+              <li><a href="ecommerce-detail.html?id=sua-bot">Sữa bột cho bé</a></li>
+              <li><a href="ecommerce-detail.html?id=ta-bim">Tã dán & Tã quần</a></li>
+              <li><a href="ecommerce-detail.html?id=khan-uot">Khăn ướt em bé</a></li>
+              <li><a href="ecommerce-detail.html?id=binh-sua">Bình sữa & Ăn dặm</a></li>
+              <li role="separator" class="divider"></li>
+              <li><a href="ecommerce-status.html">Theo dõi đơn hàng</a></li>
+            </ul>
+          </li>
+        </ul>
+
+        <form class="navbar-form navbar-left hidden-xs">
+          <div class="form-group">
+            <input type="text" class="form-control" placeholder="Tìm sản phẩm cho bé...">
+          </div>
+          <button type="submit" class="btn btn-default">Submit</button>
+        </form>
+
+        <ul class="nav navbar-nav navbar-right">
+          <li>
+            <a href="ecommerce-status.html" title="Giỏ hàng">
+              <span class="badge pull-right" id="cart-badge">4</span>
+              <i class="glyphicon glyphicon-shopping-cart"></i>
+            </a>
+          </li>
+          <li><a href="ecommerce-status.html" title="Tài khoản"><i class="glyphicon glyphicon-user"></i></a></li>
+          <li><a href="#" data-toggle="modal" data-target="#myModal">Sign in</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="row">
+      <!-- Cột trái: Categories -->
+      <div class="col-sm-4 col-md-3">
+        <h3>Categories</h3>
+        <div class="list-group">
+          <a href="ecommerce-detail.html?id=sua-bot" class="list-group-item" data-id="sua-bot"><span class="badge">12</span> Sữa bột cho bé</a>
+          <a href="ecommerce-detail.html?id=ta-bim" class="list-group-item" data-id="ta-bim"><span class="badge">18</span> Tã dán &amp; Tã quần</a>
+          <a href="ecommerce-detail.html?id=khan-uot" class="list-group-item" data-id="khan-uot"><span class="badge">9</span> Khăn ướt em bé</a>
+          <a href="ecommerce-detail.html?id=binh-sua" class="list-group-item" data-id="binh-sua"><span class="badge">14</span> Bình sữa &amp; Ăn dặm</a>
+          <a href="ecommerce.html" class="list-group-item"><span class="badge">7</span> Xe đẩy &amp; Ghế ngồi</a>
+          <a href="ecommerce.html" class="list-group-item"><span class="badge">15</span> Quần áo sơ sinh</a>
+          <a href="ecommerce.html" class="list-group-item"><span class="badge">10</span> Vitamin &amp; Sức khỏe mẹ</a>
+          <a href="ecommerce.html" class="list-group-item"><span class="badge">8</span> Đồ chơi phát triển trí tuệ</a>
+        </div>
+      </div>
+
+      <!-- Cột phải: Chi tiết sản phẩm -->
+      <div class="col-sm-8 col-md-9">
+        <div class="thumbnail" style="padding: 15px;">
+          <div class="row">
+            <!-- Cột 1: Ảnh lớn + 4 ảnh nhỏ cùng 1 sản phẩm -->
+            <div class="col-sm-6">
+              <img id="main-product-img" src="images/product-1.jpg" alt="Hình sản phẩm">
+
+              <div class="thumb-row-4" id="product-thumbs">
+                <div class="thumb-item-4 active-thumb" data-img="images/product-1.jpg" data-label="Góc nhìn 1">
+                  <img src="images/product-1.jpg" alt="Góc nhìn 1">
+                </div>
+                <div class="thumb-item-4" data-img="images/product-2.jpg" data-label="Góc nhìn 2">
+                  <img src="images/product-2.jpg" alt="Góc nhìn 2">
+                </div>
+                <div class="thumb-item-4" data-img="images/product-3.jpg" data-label="Góc nhìn 3">
+                  <img src="images/product-3.jpg" alt="Góc nhìn 3">
+                </div>
+                <div class="thumb-item-4" data-img="images/product-4.jpg" data-label="Góc nhìn 4">
+                  <img src="images/product-4.jpg" alt="Góc nhìn 4">
+                </div>
+              </div>
+            </div>
+
+            <!-- Cột 2: Thông tin cố định theo sản phẩm đang chọn -->
+            <div class="col-sm-6">
+              <h4 class="pull-right price-sale" id="detail-price">345.000đ</h4>
+              <h4><a href="#" id="detail-title">Sữa bột phát triển toàn diện 1-3 tuổi</a></h4>
+              <span class="price-original" id="detail-old-price">450.000đ</span>
+              <span class="label label-danger" id="detail-discount">-23%</span>
+              <span class="label label-warning" id="detail-tag" style="text-transform: uppercase;">Best Seller</span>
+
+              <p style="margin-top: 10px;" id="detail-desc">
+                Sản phẩm chất lượng, giá yêu thương cho mẹ và bé. Công thức hỗ trợ tiêu hóa, tăng cân khỏe mạnh và phát triển trí não.
+              </p>
+
+              <div class="stock-wrap">
+                <div class="stock-text" id="detail-stock-text">Tình trạng kho: Còn 15/100 sản phẩm (Đã bán 85%)</div>
+                <div class="progress stock-bar">
+                  <div class="progress-bar progress-bar-danger progress-bar-striped active"
+                       id="detail-stock-bar"
+                       role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"
+                       style="width: 85%;">
+                    <span class="sr-only">85% đã bán</span>
+                  </div>
+                </div>
+              </div>
+
+              <form role="form">
+                <div class="number form-group">
+                  <label for="number">Number</label>
+                  <input type="number" class="form-control input-sm" id="number" value="1" min="1" style="width: 85px; display: inline-block; margin-left: 8px;">
+                </div>
+
+                <div class="form-group">
+                  <label for="color">Color</label>
+                  <select id="color" class="form-control input-sm" style="width: 140px; display: inline-block; margin-left: 14px;">
+                    <option>Vani</option>
+                    <option>Hồng pastel</option>
+                    <option>Xanh nhạt</option>
+                    <option>Kem sữa</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label style="display: block;">Size</label>
+                  <div class="btn-group" id="size-btns">
+                    <button type="button" class="btn btn-default active">400g</button>
+                    <button type="button" class="btn btn-default">800g</button>
+                    <button type="button" class="btn btn-default">1500g</button>
+                  </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 15px;">
+                  <button type="button" class="btn btn-default">Contact Seller</button>
+                  <button type="button" class="btn btn-success" id="btn-detail-add">Add to Cart</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <hr>
+
+          <!-- Đánh giá tổng quan -->
+          <div class="ratings">
+            <p class="pull-right">3 reviews</p>
+            <input value="4.0" type="text" class="rating" data-min="0" data-max="5"
+                   data-step="0.5" data-size="xs" data-readonly="true"
+                   data-show-clear="false" data-show-caption="true">
+          </div>
+
+          <div class="well" style="margin-top: 12px;">
+            <div class="text-right">
+              <a class="btn btn-success" data-toggle="collapse" href="#leaveReviewBox">Leave a Review</a>
+            </div>
+            <div class="collapse" id="leaveReviewBox" style="margin-top: 12px;">
+              <div class="form-group">
+                <label>Đánh giá của bạn:</label>
+                <input value="5" type="text" class="rating" data-min="0" data-max="5"
+                       data-step="0.5" data-size="sm" data-show-clear="false">
+              </div>
+              <div class="form-group">
+                <textarea class="form-control" rows="2" placeholder="Nhập bình luận của bạn..."></textarea>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm">Gửi</button>
+            </div>
+          </div>
+
+          <!-- Bình luận (#comments) -->
+          <div id="comments">
+            <div class="row">
+              <div class="col-md-12">
+                <input value="4.5" type="text" class="rating" data-min="0" data-max="5"
+                       data-step="0.5" data-size="xs" data-readonly="true"
+                       data-show-clear="false" data-show-caption="false">
+                <strong>Lan Anh</strong>
+                <span class="pull-right text-muted">1 day ago</span>
+                <p>Từ <em>TP. Hồ Chí Minh</em></p>
+                <p>Sữa thơm nhẹ, bé uống dễ tiêu và ngủ ngon hơn.</p>
+              </div>
+            </div>
+            <hr>
+            <div class="row">
+              <div class="col-md-12">
+                <input value="4" type="text" class="rating" data-min="0" data-max="5"
+                       data-step="0.5" data-size="xs" data-readonly="true"
+                       data-show-clear="false" data-show-caption="false">
+                <strong>Ngọc Trâm</strong>
+                <span class="pull-right text-muted">2 days ago</span>
+                <p>Từ <em>Lâm Đồng</em></p>
+                <p>Đóng gói kỹ, giá ưu đãi so với mua lẻ.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Other products you may want to buy -->
+        <h3>Other products you may want to buy</h3>
+        <div class="row">
+          <div class="col-sm-4">
+            <div class="thumbnail">
+              <div class="product-img-box">
+                <span class="badge-discount">-19%</span>
+                <span class="label label-warning badge-corner-right">Best Seller</span>
+                <a href="ecommerce-detail.html?id=ta-bim"><img src="images/product-2.jpg" alt="Tã dán size M"></a>
+              </div>
+              <div class="add-to-cart">
+                <a href="#" class="btn-quick-add" data-toggle="tooltip" title="Thêm vào giỏ"><i class="glyphicon glyphicon-plus"></i></a>
+              </div>
+              <div class="caption">
+                <h4 class="pull-right price-sale">210.000đ</h4>
+                <h4><a href="ecommerce-detail.html?id=ta-bim">Tã dán size M</a></h4>
+                <p>Tã dán siêu mềm mại size M 6-11kg (Gói 44 miếng).</p>
+                <div class="ratings">
+                  <p class="pull-right"><a href="#comments">22 reviews</a></p>
+                  <input value="5" type="text" class="rating" data-min="0" data-max="5"
+                         data-step="0.5" data-size="xs" data-readonly="true"
+                         data-show-clear="false" data-show-caption="false">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-4">
+            <div class="thumbnail">
+              <div class="product-img-box">
+                <span class="badge-discount">-22%</span>
+                <span class="label label-success badge-corner-right">New</span>
+                <a href="ecommerce-detail.html?id=khan-uot"><img src="images/product-3.jpg" alt="Khăn ướt 100 tờ"></a>
+              </div>
+              <div class="add-to-cart">
+                <a href="#" class="btn-quick-add" data-toggle="tooltip" title="Thêm vào giỏ"><i class="glyphicon glyphicon-plus"></i></a>
+              </div>
+              <div class="caption">
+                <h4 class="pull-right price-sale">25.000đ</h4>
+                <h4><a href="ecommerce-detail.html?id=khan-uot">Khăn ướt 100 tờ</a></h4>
+                <p>Khăn ướt không mùi dành cho trẻ sơ sinh (Gói 100 tờ).</p>
+                <div class="ratings">
+                  <p class="pull-right"><a href="#comments">19 reviews</a></p>
+                  <input value="4" type="text" class="rating" data-min="0" data-max="5"
+                         data-step="0.5" data-size="xs" data-readonly="true"
+                         data-show-clear="false" data-show-caption="false">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-4">
+            <div class="thumbnail">
+              <div class="product-img-box">
+                <span class="label label-info badge-corner-right">New</span>
+                <a href="ecommerce-detail.html?id=binh-sua"><img src="images/product-4.jpg" alt="Bình sữa PPSU 240ml"></a>
+              </div>
+              <div class="add-to-cart">
+                <a href="#" class="btn-quick-add" data-toggle="tooltip" title="Thêm vào giỏ"><i class="glyphicon glyphicon-plus"></i></a>
+              </div>
+              <div class="caption">
+                <h4 class="pull-right price-sale">185.000đ</h4>
+                <h4><a href="ecommerce-detail.html?id=binh-sua">Bình sữa PPSU 240ml</a></h4>
+                <p>Bình sữa nhựa PPSU cổ rộng chống sặc 240ml.</p>
+                <div class="ratings">
+                  <p class="pull-right"><a href="#comments">11 reviews</a></p>
+                  <input value="4.5" type="text" class="rating" data-min="0" data-max="5"
+                         data-step="0.5" data-size="xs" data-readonly="true"
+                         data-show-clear="false" data-show-caption="false">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- KHUNG ẢNH PHÓNG TO NẰM GIỮA TRANG KHI RÊ CHUỘT VÀO ẢNH LỚN -->
+  <div class="center-zoom-overlay" id="centerZoomOverlay">
+    <div class="center-zoom-box" id="centerZoomBox">
+      <img id="centerZoomImg" src="" alt="Ảnh phóng to">
+      <div class="center-zoom-caption" id="centerZoomCaption"></div>
+    </div>
+  </div>
+
+  <!-- Modal Sign In -->
+  <div class="modal fade" id="myModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-sm" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal">&times;</button>
+          <h4 class="modal-title">Sign in</h4>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" class="form-control" placeholder="mevabe@example.com">
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" class="form-control" placeholder="Password">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary" data-dismiss="modal">Sign in</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-star-rating/4.1.2/js/star-rating.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-star-rating/4.1.2/themes/krajee-svg/theme.min.js"></script>
+  <script>
+    $(document).ready(function () {
+      $('[data-toggle="tooltip"]').tooltip();
+
+      var catalog = {
+        "sua-bot": {
+          title: "Sữa bột phát triển toàn diện 1-3 tuổi",
+          price: "345.000đ",
+          oldPrice: "450.000đ",
+          discount: "-23%",
+          tag: "Best Seller",
+          desc: "Sản phẩm chất lượng, giá yêu thương cho mẹ và bé. Công thức hỗ trợ tiêu hóa, tăng cân khỏe mạnh và phát triển trí não.",
+          stockText: "Tình trạng kho: Còn 15/100 sản phẩm (Đã bán 85%)",
+          stockPct: 85,
+          barClass: "progress-bar progress-bar-danger progress-bar-striped active",
+          mainImg: "images/product-1.jpg",
+          thumbs: [
+            { src: "images/product-1.jpg", label: "Ảnh chính sản phẩm" },
+            { src: "images/product-1.jpg", label: "Mặt trước lon sữa" },
+            { src: "images/product-2.jpg", label: "Combo đi kèm" },
+            { src: "images/product-4.jpg", label: "Phụ kiện pha sữa" }
+          ]
+        },
+        "ta-bim": {
+          title: "Tã dán siêu mềm mại size M 6-11kg",
+          price: "210.000đ",
+          oldPrice: "260.000đ",
+          discount: "-19%",
+          tag: "Best Seller",
+          desc: "Tã dán siêu mềm mại thoáng khí, thấm hút nhanh và chống tràn hiệu quả cho bé.",
+          stockText: "Tình trạng kho: Còn 70/100 gói (Đã bán 30%)",
+          stockPct: 30,
+          barClass: "progress-bar progress-bar-success",
+          mainImg: "images/product-2.jpg",
+          thumbs: [
+            { src: "images/product-2.jpg", label: "Gói tã dán size M" },
+            { src: "images/product-2.jpg", label: "Bao bì sản phẩm" },
+            { src: "images/product-3.jpg", label: "Dùng kèm khăn ướt" },
+            { src: "images/product-1.jpg", label: "Gợi ý combo mẹ & bé" }
+          ]
+        },
+        "khan-uot": {
+          title: "Khăn ướt không mùi dành cho trẻ sơ sinh",
+          price: "25.000đ",
+          oldPrice: "32.000đ",
+          discount: "-22%",
+          tag: "New",
+          desc: "Khăn ướt 100 tờ không chứa cồn và hương liệu, dịu nhẹ cho làn da nhạy cảm của bé.",
+          stockText: "Tình trạng kho: Còn 45/100 gói (Đã bán 55%)",
+          stockPct: 55,
+          barClass: "progress-bar progress-bar-warning progress-bar-striped",
+          mainImg: "images/product-3.jpg",
+          thumbs: [
+            { src: "images/product-3.jpg", label: "Gói khăn ướt 100 tờ" },
+            { src: "images/product-3.jpg", label: "Nắp đậy tiện lợi" },
+            { src: "images/product-2.jpg", label: "Dùng khi thay tã" },
+            { src: "images/product-4.jpg", label: "Vệ sinh bình sữa" }
+          ]
+        },
+        "binh-sua": {
+          title: "Bình sữa nhựa PPSU cổ rộng chống sặc 240ml",
+          price: "185.000đ",
+          oldPrice: "",
+          discount: "",
+          tag: "New",
+          desc: "Bình sữa PPSU cao cấp chịu nhiệt tốt, thiết kế cổ rộng dễ vệ sinh và hỗ trợ chống sặc cho bé.",
+          stockText: "Tình trạng kho: Còn 80/100 bình (Đã bán 20%)",
+          stockPct: 20,
+          barClass: "progress-bar progress-bar-success",
+          mainImg: "images/product-4.jpg",
+          thumbs: [
+            { src: "images/product-4.jpg", label: "Bình sữa PPSU 240ml" },
+            { src: "images/product-4.jpg", label: "Núm ti & nắp đậy" },
+            { src: "images/product-1.jpg", label: "Pha cùng sữa bột" },
+            { src: "images/product-3.jpg", label: "Lau chùi nhẹ nhàng" }
+          ]
+        }
+      };
+
+      var params = new URLSearchParams(window.location.search);
+      var currentId = catalog[params.get("id")] ? params.get("id") : "sua-bot";
+      var item = catalog[currentId];
+
+      // Đổ đúng phân loại/thông tin của sản phẩm được chọn từ trang chủ
+      $('#detail-title').text(item.title);
+      $('#detail-price').text(item.price);
+      $('#detail-old-price').text(item.oldPrice).toggle(Boolean(item.oldPrice));
+      $('#detail-discount').text(item.discount).toggle(Boolean(item.discount));
+      $('#detail-tag').text(item.tag);
+      $('#detail-desc').text(item.desc);
+      $('#detail-stock-text').text(item.stockText);
+      $('#detail-stock-bar')
+        .attr('class', item.barClass)
+        .attr('aria-valuenow', item.stockPct)
+        .css('width', item.stockPct + '%');
+
+      $('.list-group-item[data-id="' + currentId + '"]').addClass('active');
+
+      // Render 4 ảnh nhỏ cho đúng sản phẩm này (bấm vào chỉ đổi ảnh lớn, KHÔNG đổi phân loại)
+      $('#main-product-img').attr('src', item.mainImg);
+      var $thumbsBox = $('#product-thumbs').empty();
+      item.thumbs.forEach(function (t, idx) {
+        var $el = $('<div class="thumb-item-4' + (idx === 0 ? ' active-thumb' : '') + '"><img src="' + t.src + '" alt="' + t.label + '"></div>');
+        $el.on('click', function () {
+          $('.thumb-item-4').removeClass('active-thumb');
+          $(this).addClass('active-thumb');
+          $('#main-product-img').attr('src', t.src);
+        });
+        $thumbsBox.append($el);
+      });
+
+      // Rê chuột vào hình lớn -> ảnh to từ từ xuất hiện ngay giữa trang
+      var hideZoomTimer = null;
+      function openCenterZoom() {
+        clearTimeout(hideZoomTimer);
+        var activeLabel = $('.thumb-item-4.active-thumb img').attr('alt') || item.title;
+        $('#centerZoomImg').attr('src', $('#main-product-img').attr('src'));
+        $('#centerZoomCaption').text(item.title + ' — ' + activeLabel);
+        $('#centerZoomOverlay').addClass('show');
+      }
+      function closeCenterZoom() {
+        hideZoomTimer = setTimeout(function () {
+          $('#centerZoomOverlay').removeClass('show');
+        }, 120);
+      }
+
+      $('#main-product-img').on('mouseenter', openCenterZoom).on('mouseleave', closeCenterZoom);
+      $('#centerZoomBox').on('mouseenter', function () { clearTimeout(hideZoomTimer); }).on('mouseleave', closeCenterZoom);
+      $('#centerZoomOverlay').on('click', function () {
+        clearTimeout(hideZoomTimer);
+        $('#centerZoomOverlay').removeClass('show');
+      });
+
+      $('#size-btns .btn').on('click', function () {
+        $('#size-btns .btn').removeClass('active');
+        $(this).addClass('active');
+      });
+
+      $('.btn-quick-add').on('click', function (e) {
+        e.preventDefault();
+        var count = parseInt($('#cart-badge').text(), 10) || 0;
+        $('#cart-badge').text(count + 1);
+      });
+
+      $('#btn-detail-add').on('click', function () {
+        var qty = parseInt($('#number').val(), 10) || 1;
+        var count = parseInt($('#cart-badge').text(), 10) || 0;
+        $('#cart-badge').text(count + qty);
+      });
+    });
+  </script>
+</body>
+</html>
