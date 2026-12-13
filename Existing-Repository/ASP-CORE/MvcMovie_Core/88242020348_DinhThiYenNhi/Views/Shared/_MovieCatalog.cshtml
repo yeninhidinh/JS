@@ -1,0 +1,55 @@
+@model IEnumerable<_88242020348_DinhThiYenNhi.Models.Movie>
+
+<section class="movie-page">
+    <div class="movie-heading">
+        <div>
+            <span class="eyebrow">Rạp phim hôm nay</span>
+            <h1>Phim đang chiếu</h1>
+        </div>
+        <span class="movie-count">@Model.Count() bộ phim</span>
+    </div>
+
+    <div class="row movie-grid g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col-12 col-sm-6 col-lg-3">
+                <article class="movie-card h-100">
+                    <div class="movie-poster-wrap">
+                        <img class="movie-poster"
+                             src="@(string.IsNullOrEmpty(item.PicturePath) ? "/images/no-image.jpg" : item.PicturePath)"
+                             alt="@item.Title"
+                             onerror="this.onerror=null;this.src='/images/no-image.jpg';" />
+                        @if (item.Rated > 0)
+                        {
+                            <span class="rating-badge">★ @item.Rated.ToString("0.0")</span>
+                        }
+                    </div>
+
+                    <div class="movie-card-body">
+                        <div class="genre-name">@(item.GenreObj?.Name ?? "Chưa phân loại")</div>
+                        <h2 class="movie-title">
+                            <a asp-controller="Movies" asp-action="Details" asp-route-id="@item.ID">@item.Title</a>
+                        </h2>
+
+                        <p class="movie-summary">@(string.IsNullOrWhiteSpace(item.Summary) ? "Thông tin đang được cập nhật." : item.Summary)</p>
+
+                        <div class="movie-meta">
+                            <span>Khởi chiếu</span>
+                            <strong>@item.ReleaseDate.ToString("dd/MM/yyyy")</strong>
+                        </div>
+
+                        <div class="movie-card-footer">
+                            <div class="movie-price">
+                                <span>Giá vé</span>
+                                <strong>@item.Price.ToString("N0") đ</strong>
+                            </div>
+                            <a class="buy-button" asp-controller="Movies" asp-action="AddToCart" asp-route-id="@item.ID" aria-label="Mua vé @item.Title">
+                                Mua vé
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        }
+    </div>
+</section>

@@ -1,0 +1,53 @@
+@model _88242020348_DinhThiYenNhi.Models.HoaDon
+
+@{
+    ViewData["Title"] = "Giỏ hàng";
+}
+
+<h2>Giỏ hàng</h2>
+
+@if (Model == null || Model.ChiTietHoaDons == null || !Model.ChiTietHoaDons.Any())
+{
+    <div class="alert alert-info">Giỏ hàng hiện đang trống.</div>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Phim</th>
+                <th>Đơn giá</th>
+                <th>Số lượng</th>
+                <th>Thành tiền</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.ChiTietHoaDons)
+            {
+                var donGia = item.MovieObj?.Price ?? 0;
+                var thanhTien = item.SoLuong * donGia;
+                <tr>
+                    <td>@(item.MovieObj?.Title ?? $"Movie #{item.MaMovie}")</td>
+                    <td>@donGia.ToString("N0")</td>
+                    <td>@item.SoLuong</td>
+                    <td>@thanhTien.ToString("N0")</td>
+                    <td>
+                        <a asp-action="RemoveFromCart"
+                           asp-route-maMovies="@item.MaMovie"
+                           class="btn btn-danger btn-sm">Xóa</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<div class="text-end mb-3">
+    <h4>Total: <strong>@Model.TongTien.ToString("N0")</strong></h4>
+</div>
+
+<div class="text-center">
+    <a class="btn btn-primary" asp-action="Index">Continue shopping</a>
+    <a class="btn btn-primary" asp-action="Checkout">Checkout now</a>
+</div>

@@ -1,0 +1,8 @@
+@model _88242020348_DinhThiYenNhi.Models.HoaDon
+
+<div class="navbar-cart">
+    <b>Giỏ hàng của bạn:</b>
+    @Model.ChiTietHoaDons.Sum(x => x.SoLuong) sản phẩm,
+    @Model.TongTien.ToString("N0")
+    <a class="btn btn-outline-primary btn-sm" asp-controller="Movies" asp-action="Checkout">Thanh toán</a>
+</div>
